@@ -163,9 +163,9 @@
     }
 
     // --- Build version (embedded at build time) ---
-    const BUILD_TIMESTAMP = "2026-12-30 14:57";
-    const CACHE_BUST = "20261230145728";
-    const BUILD_VERSION = "6d354bf";
+    const BUILD_TIMESTAMP = "2026-12-30 23:20";
+    const CACHE_BUST = "20261230232021";
+    const BUILD_VERSION = "ae0e1e2";
 
     // --- Size formatting ---
     function formatSize(bytes) {

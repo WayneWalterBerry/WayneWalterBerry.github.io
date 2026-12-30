@@ -48,8 +48,8 @@ local function log_debug(msg)
 end
 
 -- Build version (embedded at build time)
-local BUILD_TIMESTAMP = "2026-12-30 14:57"
-local BUILD_VERSION = "6d354bf"
+local BUILD_TIMESTAMP = "2026-12-30 23:20"
+local BUILD_VERSION = "ae0e1e2"
 
 local function format_size(bytes)
     if bytes >= 1048576 then
@@ -395,6 +395,16 @@ local ok, err = pcall(function()
         return def, was_cached, content_len
     end
 
+    -- Mutations and spawns look sources up by id, including objects that no
+    -- room places. Fetch those on first use via the world's id -> GUID map.
+    local object_guids = {}
+    setmetatable(object_sources, {
+        __index = function(sources, id)
+            if object_guids[id] then load_object(object_guids[id]) end
+            return rawget(sources, id)
+        end,
+    })
+
     -------------------------------------------------------------------
     -- JIT loader: fetch and fully load a room + all its objects
     -------------------------------------------------------------------
@@ -600,6 +610,9 @@ local ok, err = pcall(function()
         world_id = "manor"
         log_debug("World: The Manor (default)")
     end
+
+    local ids_source = fetch_text("meta/worlds/" .. world_id .. "/object-ids.lua")
+    object_guids = ids_source and loader.load_source(ids_source) or {}
 
     -------------------------------------------------------------------
     -- Load level and starting room (world-aware)
