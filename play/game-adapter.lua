@@ -48,8 +48,8 @@ local function log_debug(msg)
 end
 
 -- Build version (embedded at build time)
-local BUILD_TIMESTAMP = "2026-12-30 23:41"
-local BUILD_VERSION = "2497e5d"
+local BUILD_TIMESTAMP = "2026-12-30 23:58"
+local BUILD_VERSION = "2fa9eda"
 
 local function format_size(bytes)
     if bytes >= 1048576 then
