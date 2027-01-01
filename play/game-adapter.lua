@@ -48,8 +48,8 @@ local function log_debug(msg)
 end
 
 -- Build version (embedded at build time)
-local BUILD_TIMESTAMP = "2026-12-31 15:04"
-local BUILD_VERSION = "e5f80d0"
+local BUILD_TIMESTAMP = "2027-01-01 01:00"
+local BUILD_VERSION = "723b86d"
 
 local function format_size(bytes)
     if bytes >= 1048576 then
@@ -674,6 +674,7 @@ local ok, err = pcall(function()
     -- Player state
     -------------------------------------------------------------------
     local player = {
+        is_player = true,
         hands    = { nil, nil },
         worn     = {},
         skills   = {},
